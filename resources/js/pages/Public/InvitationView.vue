@@ -11,6 +11,7 @@ import Celestia3DTemplate from '@/components/Templates/Celestia3DTemplate.vue';
 import SakuraZenTemplate from '@/components/Templates/SakuraZenTemplate.vue';
 import SkyLanternTemplate from '@/components/Templates/SkyLanternTemplate.vue';
 import OceanPearlTemplate from '@/components/Templates/OceanPearlTemplate.vue';
+import JawaMaroonTemplate from '@/components/Templates/JawaMaroonTemplate.vue';
 
 const props = defineProps<{
     invitation: {
@@ -224,6 +225,8 @@ const isVictoria = computed(() => {
     const slug = (props.template?.slug || '').toLowerCase();
     return slug.includes('victoria') || slug.includes('royal-3d-envelope') || slug.includes('envelope');
 });
+
+const isJawaMaroon = computed(() => (props.template?.slug || '').toLowerCase().includes('jawa-maroon'));
 
 const isAlsa = computed(() => {
     const slug = (props.template?.slug || '').toLowerCase();
@@ -885,6 +888,13 @@ const digitalGift = computed(() => {
         @toggle-music="toggleMusic"
     />
 
+    <JawaMaroonTemplate
+        v-else-if="isJawaMaroon"
+        :invitation-data="invitationData"
+        :events="events"
+        :guestbook="localGuestbook"
+        :guest-name="guestName"
+    />
     <!-- 3. NUSANTARA ROMANCE & 3D GEBYOK KERATON DOORS (ALSA) -->
     <AlsaTraditionalTemplate
         v-else-if="isAlsa"

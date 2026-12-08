@@ -1549,6 +1549,19 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        Template::updateOrCreate(
+            ['slug' => 'jawa-maroon-joglo'],
+            [
+                'name' => 'Jawa Maroon Joglo',
+                'category' => 'adat',
+                'thumbnail_path' => '/images/templates/jawa-maroon/bg-frame_m.jpg',
+                'default_design_json' => $designAlsa,
+                'schema_version' => 1,
+                'is_premium' => true,
+                'is_active' => true,
+            ]
+        );
+
         if (!$customer) {
             return;
         }
