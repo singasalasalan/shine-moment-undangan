@@ -1549,8 +1549,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $this->call(NusantaraAdatSeeder::class);
-
         if (!$customer) {
             return;
         }
