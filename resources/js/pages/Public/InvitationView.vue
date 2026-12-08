@@ -12,6 +12,7 @@ import SakuraZenTemplate from '@/components/Templates/SakuraZenTemplate.vue';
 import SkyLanternTemplate from '@/components/Templates/SkyLanternTemplate.vue';
 import OceanPearlTemplate from '@/components/Templates/OceanPearlTemplate.vue';
 import JawaMaroonTemplate from '@/components/Templates/JawaMaroonTemplate.vue';
+import AdatJawa1Template from '@/components/Templates/AdatJawa1Template.vue';
 
 const props = defineProps<{
     invitation: {
@@ -227,6 +228,7 @@ const isVictoria = computed(() => {
 });
 
 const isJawaMaroon = computed(() => (props.template?.slug || '').toLowerCase().includes('jawa-maroon'));
+const isAdatJawa1 = computed(() => (props.template?.slug || '').toLowerCase().includes('adat-jawa-1'));
 
 const isAlsa = computed(() => {
     const slug = (props.template?.slug || '').toLowerCase();
@@ -888,6 +890,13 @@ const digitalGift = computed(() => {
         @toggle-music="toggleMusic"
     />
 
+    <AdatJawa1Template
+        v-else-if="isAdatJawa1"
+        :invitation-data="invitationData"
+        :events="events"
+        :guestbook="localGuestbook"
+        :guest-name="guestName"
+    />
     <JawaMaroonTemplate
         v-else-if="isJawaMaroon"
         :invitation-data="invitationData"

@@ -1550,6 +1550,19 @@ class DatabaseSeeder extends Seeder
         );
 
         Template::updateOrCreate(
+            ['slug' => 'adat-jawa-1'],
+            [
+                'name' => 'Adat Jawa 1',
+                'category' => 'adat',
+                'thumbnail_path' => '/images/templates/adat-jawa-1/ornaments/gunungan.webp',
+                'default_design_json' => $designAlsa,
+                'schema_version' => 1,
+                'is_premium' => true,
+                'is_active' => true,
+            ]
+        );
+
+        Template::updateOrCreate(
             ['slug' => 'jawa-maroon-joglo'],
             [
                 'name' => 'Jawa Maroon Joglo',
