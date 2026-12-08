@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 const props = defineProps<{
     invitationData: any;
@@ -11,6 +11,10 @@ const props = defineProps<{
 const emit = defineEmits(['submit-rsvp', 'submit-guestbook']);
 
 const isOpened = ref(false);
+const copiedText = ref('');
+const countdown = ref({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+let timerInterval: any = null;
+
 const rsvpForm = ref({
     guest_name: props.guestName || '',
     attendance: 'hadir',
@@ -20,17 +24,55 @@ const rsvpForm = ref({
 
 const groom = computed(() => props.invitationData?.couple?.groom || {
     nickname: 'Rama',
-    fullName: 'Rama Wijaya, S.T.',
-    father: 'Bpk. Hendra Wijaya',
-    mother: 'Ibu Ratna Sari',
+    fullName: 'Raden Mas Rama Wijaya, S.T.',
+    father: 'K.R.T. Hendra Wijaya',
+    mother: 'R.Ay. Ratna Kusuma',
+    photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80',
 });
 
 const bride = computed(() => props.invitationData?.couple?.bride || {
     nickname: 'Shinta',
-    fullName: 'Shinta Dewi, S.E.',
-    father: 'Bpk. Surya Kusuma',
-    mother: 'Ibu Dewi Lestari',
+    fullName: 'Raden Ajeng Shinta Dewi, S.E.',
+    father: 'K.R.T. Surya Diningrat',
+    mother: 'R.Ay. Dewi Lestari',
+    photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80',
 });
+
+const gallery = computed(() => {
+    const g = props.invitationData?.gallery;
+    if (Array.isArray(g) && g.length > 0) return g;
+    return [
+        'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80',
+        'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80',
+        'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80',
+        'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80',
+    ];
+});
+
+const stories = computed(() => {
+    const s = props.invitationData?.stories;
+    if (Array.isArray(s) && s.length > 0) return s;
+    return [
+        { year: '2022', title: 'Pertama Bertemu', desc: 'Pertemuan sederhana di Yogyakarta yang menjadi awal dari segala cerita indah kami.' },
+        { year: '2024', title: 'Lamaran', desc: 'Dengan restu kedua keluarga besar, kami mengikat janji menuju pelaminan.' },
+        { year: '2026', title: 'Hari Bahagia', desc: 'Memulai lembaran baru sebagai keluarga yang sakinah, mawaddah, warahmah.' },
+    ];
+});
+
+const gifts = computed(() => {
+    const g = props.invitationData?.gifts;
+    if (Array.isArray(g) && g.length > 0) return g;
+    return [
+        { bank: 'Bank Mandiri', account: '1370012345678', name: 'Rama Wijaya' },
+        { bank: 'Bank BCA', account: '0371234567', name: 'Shinta Dewi' },
+    ];
+});
+
+const copyAccount = (text: string) => {
+    navigator.clipboard?.writeText(text);
+    copiedText.value = text;
+    setTimeout(() => (copiedText.value = ''), 2000);
+};
 
 const openInvitation = () => {
     isOpened.value = true;
@@ -42,13 +84,26 @@ const submitRsvp = () => {
     rsvpForm.value.message = '';
 };
 
+const updateCountdown = () => {
+    const targetStr = props.events?.[0]?.starts_at || '2026-12-28 08:00:00';
+    const target = new Date(targetStr.replace(' ', 'T')).getTime();
+    const diff = Math.max(0, target - Date.now());
+    countdown.value = {
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / (1000 * 60)) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+    };
+};
+
 onMounted(() => {
+    updateCountdown();
+    timerInterval = setInterval(updateCountdown, 1000);
+
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('active');
             });
         },
         { threshold: 0.1 }
@@ -56,6 +111,10 @@ onMounted(() => {
     document.querySelectorAll('.inv-atas, .inv-bawah, .inv-kanan, .inv-kiri, .inv-zoom-in').forEach((el) => {
         observer.observe(el);
     });
+});
+
+onUnmounted(() => {
+    if (timerInterval) clearInterval(timerInterval);
 });
 </script>
 
@@ -65,7 +124,7 @@ onMounted(() => {
             class="max-w-[480px] mx-auto min-h-screen relative shadow-[0_0_80px_rgba(0,0,0,0.75)] overflow-hidden"
             style="background: linear-gradient(180deg,rgba(115,0,0,.12),rgba(64,0,0,.22) 60%,rgba(31,0,0,.30)), url('/images/templates/jawa-maroon/bg-frame_m.jpg') repeat-y center/cover, #f0e3cc;"
         >
-            <!-- Cover Screen with 3D Mandala, Hanging Lamp & Cover Art -->
+            <!-- Cover Screen -->
             <div
                 v-if="!isOpened"
                 class="fixed inset-0 z-50 max-w-[480px] mx-auto flex flex-col items-center justify-center px-6 text-center bg-[#400000] text-[#fbf3e6] overflow-hidden"
@@ -96,7 +155,7 @@ onMounted(() => {
                 <img src="/images/templates/jawa-maroon/bouquet_m.png" alt="" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 opacity-90 pointer-events-none" />
             </div>
 
-            <!-- Flying Birds & Floating Ornaments -->
+            <!-- Flying Birds & Cloud Ornament -->
             <img src="/images/templates/jawa-maroon/bird_left.png" alt="" class="bird bird-l w-16 top-24 left-0 opacity-85" />
             <img src="/images/templates/jawa-maroon/bird_right.png" alt="" class="bird bird-r w-16 top-40 right-0 opacity-85" />
             <img src="/images/templates/jawa-maroon/xiangyun_m.png" alt="" class="w-36 mx-auto pt-6 opacity-80 inv-bawah active" />
@@ -121,12 +180,21 @@ onMounted(() => {
                     </p>
                 </section>
 
-                <!-- Couple with Gebyok & Mandala -->
+                <!-- Countdown -->
+                <section class="grid grid-cols-4 gap-2.5 inv-zoom-in active">
+                    <div v-for="(val, label) in { Hari: countdown.days, Jam: countdown.hours, Menit: countdown.minutes, Detik: countdown.seconds }" :key="label" class="p-3 rounded-xl bg-[#5a0000] text-[#fbf3e6] border border-[#d4af37]/40 shadow-md">
+                        <div class="text-xl font-bold font-cinzel text-[#e6c96e]">{{ val }}</div>
+                        <div class="text-[10px] uppercase tracking-wider opacity-85">{{ label }}</div>
+                    </div>
+                </section>
+
+                <!-- Couple with Photos -->
                 <section class="relative space-y-6">
-                    <img src="/images/templates/jawa-maroon/mandala.png" alt="" class="w-28 mx-auto rotating opacity-40" />
+                    <img src="/images/templates/jawa-maroon/mandala.png" alt="" class="w-24 mx-auto rotating opacity-40" />
 
                     <div class="p-6 rounded-2xl bg-[#fffaf2]/95 border border-[#730000]/25 shadow-xl inv-kiri active relative overflow-hidden">
                         <img src="/images/templates/jawa-maroon/vine_m.png" alt="" class="absolute top-0 right-0 w-16 opacity-60 pointer-events-none" />
+                        <img :src="groom.photo || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80'" alt="Mempelai Pria" class="w-28 h-28 mx-auto rounded-full object-cover border-4 border-[#d4af37] shadow-lg mb-4" />
                         <p class="text-[11px] uppercase tracking-[0.25em] text-[#730000] mb-1">Mempelai Pria</p>
                         <h3 class="text-xl font-bold text-[#400000] font-cinzel">{{ groom.fullName }}</h3>
                         <p class="text-xs text-[#6a564a] mt-1">Putra dari {{ groom.father }} &amp; {{ groom.mother }}</p>
@@ -134,6 +202,7 @@ onMounted(() => {
 
                     <div class="p-6 rounded-2xl bg-[#fffaf2]/95 border border-[#730000]/25 shadow-xl inv-kanan active relative overflow-hidden">
                         <img src="/images/templates/jawa-maroon/vine_m.png" alt="" class="absolute top-0 left-0 w-16 scale-x-[-1] opacity-60 pointer-events-none" />
+                        <img :src="bride.photo || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80'" alt="Mempelai Wanita" class="w-28 h-28 mx-auto rounded-full object-cover border-4 border-[#d4af37] shadow-lg mb-4" />
                         <p class="text-[11px] uppercase tracking-[0.25em] text-[#730000] mb-1">Mempelai Wanita</p>
                         <h3 class="text-xl font-bold text-[#400000] font-cinzel">{{ bride.fullName }}</h3>
                         <p class="text-xs text-[#6a564a] mt-1">Putri dari {{ bride.father }} &amp; {{ bride.mother }}</p>
@@ -160,7 +229,41 @@ onMounted(() => {
                     </div>
                 </section>
 
-                <!-- RSVP -->
+                <!-- Love Story -->
+                <section class="space-y-4 text-left">
+                    <h2 class="text-2xl font-bold text-center text-[#5a0000] font-cinzel">Kisah Cinta</h2>
+                    <div v-for="(item, idx) in stories" :key="idx" class="p-5 rounded-2xl bg-[#fffaf2]/95 border border-[#730000]/20 shadow-sm">
+                        <span class="text-xs font-bold text-[#d4af37] bg-[#5a0000] px-2.5 py-0.5 rounded-full">{{ item.year }}</span>
+                        <h3 class="text-base font-bold text-[#400000] font-cinzel mt-2">{{ item.title }}</h3>
+                        <p class="text-xs text-[#6a564a] mt-1 leading-relaxed">{{ item.desc }}</p>
+                    </div>
+                </section>
+
+                <!-- Gallery -->
+                <section class="space-y-4">
+                    <h2 class="text-2xl font-bold text-[#5a0000] font-cinzel">Galeri Bahagia</h2>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div v-for="(img, i) in gallery" :key="i" class="rounded-xl overflow-hidden border-2 border-[#d4af37]/50 shadow-md aspect-[3/4]">
+                            <img :src="img" alt="Galeri Prewedding" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Digital Gift -->
+                <section class="space-y-4">
+                    <h2 class="text-2xl font-bold text-[#5a0000] font-cinzel">Tanda Kasih</h2>
+                    <p class="text-xs text-[#6a564a]">Doa restu Anda merupakan karunia yang sangat berarti bagi kami.</p>
+                    <div v-for="(g, i) in gifts" :key="i" class="p-5 rounded-2xl bg-[#fffaf2]/95 border border-[#730000]/25 shadow-md space-y-2">
+                        <p class="text-sm font-bold text-[#730000] font-cinzel">{{ g.bank }}</p>
+                        <p class="text-lg font-bold tracking-wider text-[#3b2a22]">{{ g.account }}</p>
+                        <p class="text-xs text-[#6a564a]">a.n. {{ g.name }}</p>
+                        <button @click="copyAccount(g.account)" class="px-4 py-1.5 rounded-full bg-[#730000] text-[#fbf3e6] text-xs font-semibold">
+                            {{ copiedText === g.account ? 'Tersalin!' : 'Salin Nomor Rekening' }}
+                        </button>
+                    </div>
+                </section>
+
+                <!-- RSVP & Guestbook -->
                 <section class="p-6 rounded-2xl bg-[#fffaf2]/95 border border-[#730000]/25 shadow-lg space-y-4 text-left inv-zoom-in active">
                     <h2 class="text-xl font-bold text-center text-[#5a0000] font-cinzel">Konfirmasi Kehadiran</h2>
                     <input
@@ -188,6 +291,13 @@ onMounted(() => {
                     >
                         Kirim Ucapan
                     </button>
+
+                    <div v-if="guestbook?.length" class="pt-4 border-t border-[#730000]/15 space-y-3 max-h-60 overflow-y-auto">
+                        <div v-for="entry in guestbook" :key="entry.id" class="p-3 rounded-xl bg-white border border-[#730000]/10">
+                            <p class="text-xs font-bold text-[#5a0000]">{{ entry.guest_name }}</p>
+                            <p class="text-xs text-[#6a564a] mt-0.5">{{ entry.message }}</p>
+                        </div>
+                    </div>
                 </section>
             </div>
         </div>
