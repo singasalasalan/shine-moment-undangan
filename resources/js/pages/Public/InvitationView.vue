@@ -227,7 +227,7 @@ const isVictoria = computed(() => {
 
 const isAlsa = computed(() => {
     const slug = (props.template?.slug || '').toLowerCase();
-    return slug.includes('alsa') || slug.includes('nusantara') || slug.includes('traditional') || slug.includes('adat');
+    return ['alsa', 'nusantara', 'traditional', 'adat', 'jawa', 'sunda', 'bali', 'minang', 'batak', 'melayu', 'betawi', 'palembang', 'bugis', 'makassar', 'lampung'].some(k => slug.includes(k));
 });
 
 const isBianca = computed(() => {
