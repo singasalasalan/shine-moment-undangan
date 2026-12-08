@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import confetti from 'canvas-confetti';
 
 const props = defineProps<{
     invitationData: any;
@@ -15,6 +16,7 @@ const isOpening = ref(false);
 const isPlaying = ref(false);
 const audioRef = ref<HTMLAudioElement | null>(null);
 const copiedText = ref('');
+const activeLightboxImg = ref<string | null>(null);
 const scrollY = ref(0);
 const countdown = ref({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 let timerInterval: any = null;
@@ -106,6 +108,7 @@ const submitRsvp = () => {
     if (!rsvpForm.value.guest_name.trim()) return;
     emit('submit-rsvp', { ...rsvpForm.value });
     rsvpForm.value.message = '';
+    confetti({ particleCount: 55, spread: 70, origin: { y: 0.7 }, colors: ['#E99A43', '#C76B27', '#F4EBDD'] });
 };
 
 const handleScroll = () => {
@@ -284,7 +287,12 @@ onUnmounted(() => {
                 <div class="space-y-4">
                     <h2 class="text-2xl font-bold text-center text-[#35190F]">Galeri Foto</h2>
                     <div class="grid grid-cols-2 gap-3">
-                        <div v-for="(img, i) in gallery" :key="i" class="rounded-xl overflow-hidden border-2 border-[#B68A52]/60 shadow-md aspect-[3/4]">
+                        <div
+                            v-for="(img, i) in gallery"
+                            :key="i"
+                            @click="activeLightboxImg = img"
+                            class="cursor-pointer rounded-xl overflow-hidden border-2 border-[#B68A52]/60 shadow-md aspect-[3/4]"
+                        >
                             <img :src="img" alt="Galeri" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
                         </div>
                     </div>
@@ -350,6 +358,15 @@ onUnmounted(() => {
                     <h3 class="text-2xl font-bold text-[#F4EBDD]">{{ groom.nickname }} &amp; {{ bride.nickname }}</h3>
                 </div>
             </footer>
+        </div>
+
+        <!-- Gallery Lightbox Modal -->
+        <div
+            v-if="activeLightboxImg"
+            @click="activeLightboxImg = null"
+            class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+            <img :src="activeLightboxImg" alt="Preview" class="max-w-full max-h-[88vh] rounded-2xl border-2 border-[#E99A43] shadow-2xl" />
         </div>
     </div>
 </template>
