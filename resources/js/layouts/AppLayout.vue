@@ -217,7 +217,7 @@ const notifications = [
                         U
                     </div>
                     <span class="font-serif font-bold text-base tracking-tight text-white">
-                        Undangan<span class="text-rose-400">.id</span>
+                        Shine<span class="text-gold-400"> Moment</span>
                     </span>
                 </Link>
             </div>
@@ -270,7 +270,7 @@ const notifications = [
                         </div>
                         <div>
                             <span class="font-serif font-bold text-lg tracking-tight text-white block leading-tight">
-                                Undangan<span class="text-rose-500">.id</span>
+                                Shine<span class="text-gold-400"> Moment</span>
                             </span>
                             <span class="text-[10px] text-stone-400 font-mono tracking-wider uppercase block">
                                 Cloud SaaS
@@ -701,11 +701,11 @@ const notifications = [
                 <!-- Brand Logo -->
                 <div class="flex items-center gap-8">
                     <Link href="/" class="flex items-center gap-2 group">
-                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-800 to-emerald-600 flex items-center justify-center text-white shadow-sm shadow-emerald-900/20 group-hover:scale-105 transition-transform">
-                            <span class="font-serif font-bold text-lg">U</span>
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center text-white shadow-sm shadow-gold-900/20 group-hover:scale-105 transition-transform">
+                            <span class="font-serif font-bold text-lg">S</span>
                         </div>
                         <span class="font-serif font-bold text-xl tracking-tight text-stone-900">
-                            Undangan<span class="text-emerald-700">.id</span>
+                            Shine<span class="text-gold-600"> Moment</span>
                         </span>
                     </Link>
 
