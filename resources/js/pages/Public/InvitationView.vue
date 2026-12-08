@@ -11,6 +11,9 @@ import Celestia3DTemplate from '@/components/Templates/Celestia3DTemplate.vue';
 import SakuraZenTemplate from '@/components/Templates/SakuraZenTemplate.vue';
 import SkyLanternTemplate from '@/components/Templates/SkyLanternTemplate.vue';
 import OceanPearlTemplate from '@/components/Templates/OceanPearlTemplate.vue';
+import JawaKeraton3DTemplate from '@/components/Templates/JawaKeraton3DTemplate.vue';
+import SundaSiger3DTemplate from '@/components/Templates/SundaSiger3DTemplate.vue';
+import BaliAgung3DTemplate from '@/components/Templates/BaliAgung3DTemplate.vue';
 
 const props = defineProps<{
     invitation: {
@@ -224,6 +227,10 @@ const isVictoria = computed(() => {
     const slug = (props.template?.slug || '').toLowerCase();
     return slug.includes('victoria') || slug.includes('royal-3d-envelope') || slug.includes('envelope');
 });
+
+const isJawa = computed(() => (props.template?.slug || '').toLowerCase().includes('jawa'));
+const isSunda = computed(() => (props.template?.slug || '').toLowerCase().includes('sunda'));
+const isBali = computed(() => (props.template?.slug || '').toLowerCase().includes('bali'));
 
 const isAlsa = computed(() => {
     const slug = (props.template?.slug || '').toLowerCase();
@@ -885,6 +892,28 @@ const digitalGift = computed(() => {
         @toggle-music="toggleMusic"
     />
 
+    <!-- ADAT JAWA, SUNDA, BALI 3D -->
+    <JawaKeraton3DTemplate
+        v-else-if="isJawa"
+        :invitation-data="invitationData"
+        :events="events"
+        :guestbook="localGuestbook"
+        :guest-name="guestName"
+    />
+    <SundaSiger3DTemplate
+        v-else-if="isSunda"
+        :invitation-data="invitationData"
+        :events="events"
+        :guestbook="localGuestbook"
+        :guest-name="guestName"
+    />
+    <BaliAgung3DTemplate
+        v-else-if="isBali"
+        :invitation-data="invitationData"
+        :events="events"
+        :guestbook="localGuestbook"
+        :guest-name="guestName"
+    />
     <!-- 3. NUSANTARA ROMANCE & 3D GEBYOK KERATON DOORS (ALSA) -->
     <AlsaTraditionalTemplate
         v-else-if="isAlsa"
