@@ -128,8 +128,10 @@ onUnmounted(() => {
             <div
                 v-if="!isOpened"
                 class="fixed inset-0 z-50 max-w-[480px] mx-auto flex flex-col items-center justify-center px-6 text-center bg-[#400000] text-[#fbf3e6] overflow-hidden"
+                style="perspective: 1200px;"
             >
-                <img src="/images/templates/jawa-maroon/cover.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-45" />
+                <img src="/images/templates/jawa-maroon/custom/media_1796732061808_70ad5a8f.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+                <img src="/images/templates/jawa-maroon/custom/media_1796732062176_71c2ea0f.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-screen" />
                 <img src="/images/templates/jawa-maroon/lamp_m.png" alt="" class="absolute top-0 left-1/2 -translate-x-1/2 w-24 opacity-90 lamp-swing" />
                 <img src="/images/templates/jawa-maroon/mandala_gold.png" alt="" class="w-40 h-40 mb-4 rotating opacity-85 relative z-10" />
 
